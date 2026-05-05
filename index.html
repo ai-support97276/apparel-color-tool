@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>アパレルポスター 配色設計ツール</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f5f2;
+  --card: #ffffff;
+  --border: rgba(0,0,0,0.08);
+  --border-strong: rgba(0,0,0,0.18);
+  --text: #1a1814;
+  --text-sub: #6b6560;
+  --text-hint: #a09890;
+  --radius: 10px;
+  --radius-lg: 16px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 0 0 60px;
+}
+
+/* ── Header ── */
+header {
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: 0 32px;
+}
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  padding: 36px 0 28px;
+  gap: 20px;
+}
+.header-rule {
+  width: 32px;
+  height: 1px;
+  background: var(--text-hint);
+  margin-bottom: 16px;
+}
+.header-eyebrow {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 10px;
+  letter-spacing: .35em;
+  color: var(--text-hint);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 300;
+  letter-spacing: .06em;
+  line-height: 1.15;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+header h1 em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--text-hint);
+}
+.header-desc {
+  font-size: 11px;
+  color: var(--text-hint);
+  letter-spacing: .06em;
+  line-height: 1.7;
+}
+.header-deco {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 88px;
+  font-weight: 300;
+  line-height: 1;
+  color: rgba(0,0,0,0.05);
+  letter-spacing: -.02em;
+  user-select: none;
+}
+.header-tag {
+  display: block;
+  text-align: right;
+  font-size: 9px;
+  letter-spacing: .2em;
+  color: var(--text-hint);
+  border-top: 1px solid var(--border);
+  padding-top: 6px;
+  margin-top: 6px;
+}
+
+/* ── Tab nav ── */
+.tab-nav {
+  display: flex;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  overflow-x: auto;
+}
+.tab-btn {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 14px 18px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 13px;
+  color: var(--text-hint);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color .15s, border-color .15s;
+  letter-spacing: .03em;
+}
+.tab-btn.active { color: var(--text); border-bottom-color: var(--text); }
+.tab-btn:hover { color: var(--text-sub); }
+
+/* ── Main ── */
+.main { max-width: 1100px; margin: 0 auto; padding: 24px 20px; }
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* ── Palette tab: 左右2列レイアウト ── */
+.palette-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 20px;
+  align-items: start;
+}
+.palette-left { min-width: 0; }
+.palette-right {
+  position: sticky;
+  top: 16px;
+}
+@media (max-width: 780px) {
+  .palette-layout { grid-template-columns: 1fr; }
+  .palette-right { position: static; }
+}
+.sec-label {
+  font-size: 10px;
+  letter-spacing: .15em;
+  color: var(--text-hint);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  margin-top: 28px;
+}
+.sec-label:first-child { margin-top: 0; }
+
+/* ── Tone filter ── */
+.tone-filter {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.tone-filter-btn {
+  background: none;
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  padding: 5px 16px;
+  font-size: 12px;
+  color: var(--text-sub);
+  cursor: pointer;
+  font-family: 'Noto Sans JP', sans-serif;
+  transition: all .12s;
+  letter-spacing: .03em;
+}
+.tone-filter-btn:hover { border-color: var(--text); color: var(--text); }
+.tone-filter-btn.active { background: var(--text); color: #f7f5f2; border-color: var(--text); }
+
+/* ── Tone section headers ── */
+.tone-section-block { margin-bottom: 8px; }
+.tone-section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0 12px;
+}
+.tone-section-header:first-child { margin-top: 0; }
+.tone-section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: .08em;
+  color: var(--text);
+  white-space: nowrap;
+}
+.tone-section-line { flex: 1; height: 1px; background: var(--border); }
+.tone-section-count { font-size: 10px; color: var(--text-hint); letter-spacing: .05em; white-space: nowrap; }
+
+/* ── Palette grid ── */
+.palette-grid-inner {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 4px;
+}
+@media (max-width: 1000px) { .palette-grid-inner { grid-template-columns: 1fr; } }
+@media (max-width: 540px) { .palette-grid-inner { grid-template-columns: 1fr; } }
+
+.palette-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  cursor: pointer;
+  transition: border-color .15s, transform .12s;
+}
+.palette-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+.palette-card.selected { border-color: var(--text); border-width: 1.5px; }
+
+.palette-tone-tag {
+  display: inline-block;
+  font-size: 9px;
+  letter-spacing: .12em;
+  color: var(--text-hint);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 2px 7px;
+  margin-bottom: 8px;
+}
+.palette-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+.swatch-row-wrap { margin-bottom: 20px; }
+.swatch-row {
+  display: flex;
+  gap: 5px;
+}
+.swatch {
+  height: 28px;
+  border-radius: 5px;
+  border: 1px solid rgba(0,0,0,0.06);
+  flex: 1;
+  position: relative;
+}
+.swatch-hex {
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 9px;
+  color: var(--text-hint);
+  white-space: nowrap;
+  letter-spacing: .01em;
+}
+.palette-desc {
+  font-size: 11px;
+  color: var(--text-sub);
+  line-height: 1.5;
+}
+
+/* ── Preview ── */
+.preview-wrap {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  margin-top: 0;
+}
+.preview-label {
+  font-size: 10px;
+  letter-spacing: .14em;
+  color: var(--text-hint);
+  margin-bottom: 12px;
+}
+.preview-poster {
+  border-radius: var(--radius);
+  padding: 28px 24px 24px;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  transition: background .35s;
+  border: 1px solid rgba(0,0,0,0.04);
+}
+.preview-eyebrow {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 10px;
+  letter-spacing: .22em;
+  margin-bottom: 8px;
+  transition: color .35s;
+}
+.preview-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 300;
+  line-height: 1.1;
+  margin-bottom: 8px;
+  transition: color .35s;
+}
+.preview-sub {
+  font-size: 10px;
+  letter-spacing: .14em;
+  transition: color .35s;
+}
+
+/* ── Prompt ── */
+.prompt-section { margin-top: 14px; }
+.prompt-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.prompt-label { font-size: 11px; letter-spacing: .08em; color: var(--text-hint); }
+.copy-btn {
+  background: var(--text);
+  color: #f7f5f2;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-family: 'Noto Sans JP', sans-serif;
+  cursor: pointer;
+  transition: opacity .15s;
+  letter-spacing: .03em;
+}
+.copy-btn:hover { opacity: .75; }
+.copy-btn.copied { background: #3a7a50; }
+.prompt-box {
+  background: #f2f0ec;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  font-size: 12px;
+  line-height: 1.75;
+  color: var(--text);
+  white-space: pre-wrap;
+  min-height: 80px;
+  font-family: 'Noto Sans JP', sans-serif;
+}
+
+/* ── Rule panel ── */
+.rule-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  margin-bottom: 10px;
+}
+.rule-title { font-size: 14px; font-weight: 500; margin-bottom: 6px; color: var(--text); }
+.rule-body { font-size: 12px; color: var(--text-sub); line-height: 1.7; }
+.ratio-bar {
+  display: flex;
+  height: 36px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 12px 0;
+  border: 1px solid rgba(0,0,0,0.06);
+}
+.ratio-seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 500;
+  transition: all .4s ease;
+  overflow: hidden;
+}
+.ratio-tone-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.tone-pill {
+  background: none;
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 11px;
+  color: var(--text-sub);
+  cursor: pointer;
+  font-family: 'Noto Sans JP', sans-serif;
+  transition: all .12s;
+}
+.tone-pill:hover, .tone-pill.active { background: var(--text); color: #f7f5f2; border-color: var(--text); }
+.contrast-demo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.contrast-box { border-radius: 8px; padding: 12px; text-align: center; }
+.contrast-box .cl { font-size: 13px; font-weight: 500; }
+.contrast-box .tag { font-size: 10px; margin-top: 3px; opacity: .7; }
+.warm-cool { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.temp-box { border-radius: 8px; padding: 12px 14px; }
+.temp-title { font-size: 12px; font-weight: 500; margin-bottom: 4px; }
+.temp-body { font-size: 11px; line-height: 1.5; }
+
+/* ── NG panel ── */
+.ng-card {
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  border-left: 3px solid #e24b4a;
+  padding: 16px 18px;
+  margin-bottom: 10px;
+}
+.ng-title { font-size: 13px; font-weight: 500; color: #a32d2d; margin-bottom: 6px; }
+.ng-body { font-size: 12px; color: var(--text-sub); line-height: 1.7; }
+.ng-swatches { display: flex; gap: 4px; margin: 6px 0; align-items: center; }
+.ng-swatch { width: 24px; height: 24px; border-radius: 5px; border: 1px solid rgba(0,0,0,0.08); }
+
+/* ── Toast ── */
+.toast {
+  position: fixed; bottom: 24px; left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #1a1814; color: #f7f5f2;
+  padding: 10px 20px; border-radius: 8px;
+  font-size: 13px; opacity: 0;
+  transition: all .25s; pointer-events: none; z-index: 999;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="header-rule"></div>
+      <div class="header-eyebrow">Apparel Poster Design Tool</div>
+      <h1>配色設計<br><em>Colour Palette</em></h1>
+      <p class="header-desc">トーンを選んで、AIへのプロンプトをそのままコピー</p>
+    </div>
+    <div style="text-align:right;padding-bottom:4px">
+      <div class="header-deco">C</div>
+      <span class="header-tag">COLOR GUIDE</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('palette',this)">配色パレット図鑑</button>
+  <button class="tab-btn" onclick="showTab('rule',this)">配色ルール</button>
+  <button class="tab-btn" onclick="showTab('ng',this)">NGパターン</button>
+</nav>
+
+<div class="main">
+
+<!-- PALETTE TAB -->
+<div id="tab-palette" class="panel active">
+  <div class="palette-layout">
+
+    <!-- 左：フィルター＋パレット一覧 -->
+    <div class="palette-left">
+      <div class="sec-label" style="margin-top:0">トーンで絞り込む</div>
+      <div class="tone-filter">
+        <button class="tone-filter-btn active" onclick="filterTone('all',this)">すべて</button>
+        <button class="tone-filter-btn" onclick="filterTone('ラグジュアリー',this)">ラグジュアリー</button>
+        <button class="tone-filter-btn" onclick="filterTone('ストリート',this)">ストリート</button>
+        <button class="tone-filter-btn" onclick="filterTone('ナチュラル',this)">ナチュラル</button>
+        <button class="tone-filter-btn" onclick="filterTone('カジュアル',this)">カジュアル</button>
+      </div>
+      <div id="palette-sections"></div>
+    </div>
+
+    <!-- 右：プレビュー＋プロンプト（sticky） -->
+    <div class="palette-right">
+      <div class="preview-wrap">
+        <div class="preview-label">POSTER PREVIEW</div>
+        <div class="preview-poster" id="preview-poster">
+          <div class="preview-eyebrow" id="prev-eyebrow">NEW COLLECTION</div>
+          <div class="preview-headline" id="prev-headline">Elegance</div>
+          <div class="preview-sub" id="prev-sub">2025 A / W</div>
+        </div>
+        <div class="prompt-section">
+          <div class="prompt-label-row">
+            <span class="prompt-label">AI プロンプト（コピーして使用）</span>
+            <button class="copy-btn" id="copy-btn" onclick="copyPrompt()">コピー</button>
+          </div>
+          <div class="prompt-box" id="prompt-box">パレットを選択するとプロンプトが表示されます</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- RULE TAB -->
+<div id="tab-rule" class="panel">
+  <div class="sec-label">基本ルール</div>
+  <div class="rule-card">
+    <div class="rule-title">70 : 25 : 5 の法則</div>
+    <div class="rule-body">ベースカラー70%、サブカラー25%、アクセントカラー5%。この比率が崩れると視線が散漫になります。</div>
+    <div class="ratio-bar" id="ratio-bar">
+      <div class="ratio-seg" style="width:70%;background:#1a1a1a;color:#f0ede6">ベース 70%</div>
+      <div class="ratio-seg" style="width:25%;background:#f5f0e8;color:#555">サブ 25%</div>
+      <div class="ratio-seg" style="width:5%;background:#c9a96e;color:#fff">5%</div>
+    </div>
+    <div class="ratio-tone-btns">
+      <button class="tone-pill active" onclick="setRatio('luxury',this)">ラグジュアリー</button>
+      <button class="tone-pill" onclick="setRatio('street',this)">ストリート</button>
+      <button class="tone-pill" onclick="setRatio('natural',this)">ナチュラル</button>
+      <button class="tone-pill" onclick="setRatio('casual',this)">カジュアル</button>
+    </div>
+  </div>
+  <div class="rule-card">
+    <div class="rule-title">色数は3色以内</div>
+    <div class="rule-body">4色以上になると視線が散漫になり「チープ」な印象になります。迷ったらモノクロ＋アクセント1色から始めましょう。写真の色も「1色」としてカウントします。</div>
+  </div>
+  <div class="rule-card">
+    <div class="rule-title">コントラスト比は最低 4.5 : 1</div>
+    <div class="rule-body">テキストと背景の明度差がないと遠目で読めません。「おしゃれ感」を出そうとして色を近づけすぎる失敗が多いです。</div>
+    <div class="contrast-demo">
+      <div class="contrast-box" style="background:#1a1a1a">
+        <div class="cl" style="color:#f5f0e8">読めます</div>
+        <div class="tag" style="color:#c9a96e">コントラスト OK</div>
+      </div>
+      <div class="contrast-box" style="background:#e0dcd4;border:1px solid rgba(0,0,0,.06)">
+        <div class="cl" style="color:#c8c4bc">読めない</div>
+        <div class="tag" style="color:#b0aca4">コントラスト NG</div>
+      </div>
+    </div>
+  </div>
+  <div class="rule-card">
+    <div class="rule-title">暖色 vs 寒色 — 印象の違い</div>
+    <div class="warm-cool">
+      <div class="temp-box" style="background:#fdf0ea;border:1px solid rgba(200,100,60,.15)">
+        <div class="temp-title" style="color:#7a3520">暖色系</div>
+        <div class="temp-body" style="color:#7a3520">エネルギー・親しみ・情熱。カジュアル・ストリート系、春夏コレクションに向く。</div>
+      </div>
+      <div class="temp-box" style="background:#eaf0f8;border:1px solid rgba(40,80,140,.12)">
+        <div class="temp-title" style="color:#1a3a5c">寒色系</div>
+        <div class="temp-body" style="color:#1a3a5c">知性・落ち着き・高級感。ラグジュアリー・ミニマル系、秋冬コレクションに向く。</div>
+      </div>
+    </div>
+  </div>
+  <div class="rule-card">
+    <div class="rule-title">写真の色を「0枚目のパレット」として扱う</div>
+    <div class="rule-body">テキストや背景の色を決める前に、使う写真の主役色・背景色を先にピックアップします。服の色がテラコッタなら、テキストはそれと喧嘩しないネイビーや深いブラウンを選びます。写真とデザインが「同じ言語を喋っている」状態を目指しましょう。</div>
+  </div>
+</div>
+
+<!-- NG TAB -->
+<div id="tab-ng" class="panel">
+  <div class="sec-label">よくある配色ミス</div>
+  <div class="ng-card">
+    <div class="ng-title">虹色パレット（4色以上の多色使い）</div>
+    <div class="ng-swatches">
+      <div class="ng-swatch" style="background:#e24b4a"></div>
+      <div class="ng-swatch" style="background:#ef9f27"></div>
+      <div class="ng-swatch" style="background:#63992a"></div>
+      <div class="ng-swatch" style="background:#378add"></div>
+      <div class="ng-swatch" style="background:#7f77dd"></div>
+      <span style="font-size:11px;color:#a32d2d;margin-left:4px">← 全部使う</span>
+    </div>
+    <div class="ng-body">色が多いほど「チープ・安売り」の印象になります。高単価アパレルには絶対NG。アクセントカラーを増やすより、使う色を1色削る判断のほうが重要です。</div>
+  </div>
+  <div class="ng-card">
+    <div class="ng-title">コントラスト不足（背景と文字色が近い）</div>
+    <div style="background:#d8d4cc;border-radius:8px;padding:10px;text-align:center;margin:8px 0">
+      <span style="font-size:14px;color:#b8b4ac;font-weight:500">SALE 30% OFF</span>
+    </div>
+    <div class="ng-body">「おしゃれ感」を出そうとして背景と文字色を近づけすぎる。遠目・スマホ小画面では何も読めなくなります。</div>
+  </div>
+  <div class="ng-card">
+    <div class="ng-title">ブランドカラーと写真の色が補色衝突</div>
+    <div class="ng-body">例：赤いワンピースの写真に、緑のブランドロゴを重ねる。補色同士がぶつかり互いを殺し合います。写真の主役色を先に確認してからパレットを決めましょう。</div>
+  </div>
+  <div class="ng-card">
+    <div class="ng-title">トレンドカラーの安易な追従</div>
+    <div class="ng-body">Pantone カラー・オブ・ザ・イヤーをそのまま使うと「今年だけのブランド」に見えます。トレンドカラーはアクセント5%の枠でのみ使うのが安全です。</div>
+  </div>
+  <div class="ng-card">
+    <div class="ng-title">印刷とモニターの色の大幅なズレ（CMYK問題）</div>
+    <div class="ng-body">モニターはRGB発光、印刷はCMYK反射。蛍光色・鮮やかすぎる青・ネオン系は印刷で大きく沈みます。デザイン段階からCMYKプロファイルで作業し、印刷前にプレビュー確認を行いましょう。</div>
+  </div>
+  <div class="ng-card">
+    <div class="ng-title">SNSスクショ素材の流用</div>
+    <div class="ng-body">圧縮・低解像度の画像をポスターに使うと、印刷時に必ずにじみます。色もスクリーン最適化された状態のため、印刷では意図した色が出ません。</div>
+  </div>
+</div>
+
+</div>
+<div class="toast" id="toast">プロンプトをコピーしました</div>
+
+<script>
+const palettes = [
+  { tone:'ラグジュアリー', name:'ブラック × クリーム × ゴールド',
+    colors:['#1a1a1a','#f5f0e8','#c9a96e'], bg:'#1a1a1a', text:'#f5f0e8', acc:'#c9a96e',
+    eyebrow:'NEW COLLECTION', headline:'Elegance', sub:'2025 A / W',
+    desc:'高級感・格調。シーズンレス。',
+    prompt:`以下の配色設定でアパレルポスターのデザインを提案してください。
+
+【ブランドトーン】ラグジュアリー
+【配色パレット】ブラック × クリーム × ゴールド
+　- ベースカラー（70%）: #1a1a1a（ディープブラック）
+　- サブカラー（25%）: #f5f0e8（クリームホワイト）
+　- アクセントカラー（5%）: #c9a96e（シャンパンゴールド）
+
+【配色の意図】
+高級感と格調を表現。余白を最大限に活用し、テキストはクリームで抜き、ゴールドをロゴや見出しのアクセントに使用。`},
+
+  { tone:'ラグジュアリー', name:'ディープブラウン × ベージュ × ゴールド',
+    colors:['#2c2420','#e8ddd0','#d4af6a'], bg:'#2c2420', text:'#e8ddd0', acc:'#d4af6a',
+    eyebrow:'AUTUMN WINTER', headline:'Maison', sub:'2025 COLLECTION',
+    desc:'温もりある高級感。秋冬向き。',
+    prompt:`以下の配色設定でアパレルポスターのデザインを提案してください。
+
+【ブランドトーン】ラグジュアリー（温もり系）
+【配色パレット】ディープブラウン × ベージュ × ゴールド
+　- ベースカラー（70%）: #2c2420（ディープブラウン）
+　- サブカラー（25%）: #e8ddd0（ウォームベージュ）
+　- アクセントカラー（5%）: #d4af6a（アンティークゴールド）
+
+【配色の意図】
+秋冬コレクションに向く温もりある高級感。カシミアやウールなどの素材感と相性が良い配色。`},
+
+  { tone:'ラグジュアリー', name:'チャコール × オフホワイト × シルバー',
+    colors:['#2e2e2e','#f0ede8','#a8a8a8'], bg:'#2e2e2e', text:'#f0ede8', acc:'#a8a8a8',
+    eyebrow:'MINIMAL EDITION', headline:'Silhouette', sub:'2025 F/W',
+    desc:'モダンなミニマリズム。都市的洗練。',
+    prompt:`以下の配色設定でアパレルポスターのデザインを提案してください。
+
+【ブランドトーン】ラグジュアリー（モダンミニマル）
+【配色パレット】チャコール × オフホワイト × シルバー
+　- ベースカラー（70%）: #2e2e2e（チャコールグレー）
+　- サブカラー（25%）: #f0ede8（オフホワイト）
+　- アクセントカラー（5%）: #a8a8a8（シルバーグレー）
+
+【配色の意図】
+都市的で洗練されたミニマリズム。シルバーのアクセントでスチールやコンクリートを連想させるクールな高級感を演出。`},
+
+  { tone:'ラグジュアリー', name:'ネイビー × アイボリー × ゴールド',
+    colors:['#1a2540','#f5f0e0','#c8a84a'], bg:'#1a2540', text:'#f5f0e0', acc:'#c8a84a',
+    eyebrow:'PRESTIGE', headline:'Atelier', sub:'SS 2025',
+    desc:'伝統と品格。フォーマル向き。',
+    prompt:`以下の配色設定でアパレルポスターのデザインを提案してください。
+
+【ブランドトーン】ラグジュアリー（クラシック）
+【配色パレット】ネイビー × アイボリー × ゴールド
+　- ベースカラー（70%）: #1a2540（ディープネイビー）
+　- サブカラー（25%）: #f5f0e0（アイボリー）
+　- アクセントカラー（5%）: #c8a84a（ゴールド）
+
+【配色の意図】
+伝統と品格を感じさせるクラシックラグジュアリー。ブレザーやスーツなどのフォーマルアイテムと相性が良い。`},
+
+  { tone:'ストリート', name:'ブラック × イエロー × レッド',
+    colors:['#0a0a0a','#f5f500','#e83030'], bg:'#0a0a0a', text:'#f5f500', acc:'#e83030',
+    eyebrow:'DROP 01', headline:'OVERSIZE', sub:'LIMITED EDITION',
+    desc:'エネルギー・インパクト。限定感。',
+    prompt:`以下の配色設定でアパレルポスターのデザインを提案してください。
+
+【ブランドトーン】ストリート
+【配色パレット】ブラック × イエロー × レッド
+　- ベースカラー（70%）: #0a0a0a（ピュアブラック）
+　- サブカラー（25%）: #f5f500（ネオンイエロー）
+　- アクセントカラー（5%）: #e83030（ストリートレッド）
+
+【配色の意図】
+強烈なインパクトと限定感。タイポグラフィを大きく使い、余白は最小限。グラフィティ文化を意識。`},
+
+  { tone:'ストリート', name:'ホワイト × ブラック × パープル',
+    colors:['#f0f0f0','#0a0a0a','#6030e8'], bg:'#f0f0f0', text:'#0a0a0a', acc:'#6030e8',
+    eyebrow:'NEW DROP', headline:'REBEL', sub:'SS 2025',
+    desc:'クリーンなストリート。都市的。',
+    prompt:`以下の配色設定でアパレルポスターのデザインを提案してください。
+
+【ブランドトーン】ストリート（クリーン系）
+【配色パレット】ホワイト × ブラック × パープル
+　- ベースカラー（70%）: #f0f0f0（クリーンホワイト）
+　- サブカラー（25%）: #0a0a0a（ブラック）
+　- アクセントカラー（5%）: #6030e8（エレクトリックパープル）
+
+【配色の意図】
+クリーンで都市的なストリート感。パープルのアクセントでデジタル世代らしいエッジを加える。`},
+
+  { tone:'ストリート', name:'オレンジ × ブラック × ホワイト',
+    colors:['#f06010','#0a0a0a','#f5f5f5'], bg:'#f06010', text:'#0a0a0a', acc:'#f5f5f5',
+    eyebrow:'HEAT WAVE', headline:'BOLD', sub:'SUMMER DROP',
+    desc:'バーントオレンジ。スポーツ×ストリート。',
+    prompt:`以下の配色設定でアパレルポスターのデザインを提案してください。
+
+【ブランドトーン】ストリート（スポーツミックス）
+【配色パレット】オレンジ × ブラック × ホワイト
+　- ベースカラー（70%）: #f06010（バーントオレンジ）
+　- サブカラー（25%）: #0a0a0a（ブラック）
+　- アクセントカラー（5%）: #f5f5f5（ピュアホワイト）
+
+【配色の意図】
+スポーツとストリートカルチャーが交差するエネルギッシュな配色。夏の限定ドロップやコラボアイテムに向く。`},
+
+  { tone:'ストリート', name:'ダークグレー × ネオングリーン × ホワイト',
+    colors:['#1c1c1c','#00e87a','#f0f0f0'], bg:'#1c1c1c', text:'#00e87a', acc:'#f0f0f0',
+    eyebrow:'CYBER DROP', headline:'GLITCH', sub:'FW 2025',
+    desc:'テック・サイバー系。デジタルネイティブ向け。',
+    prompt:`以下の配色設定でアパレルポスターのデザインを提案してください。
+
+【ブランドトーン】ストリート（テック・サイバー系）
+【配色パレット】ダークグレー × ネオングリーン × ホワイト
+　- ベースカラー（70%）: #1c1c1c（ダークグレー）
+　- サブカラー（25%）: #00e87a（ネオングリーン）
+　- アクセントカラー（5%）: #f0f0f0（ホワイト）
+
+【配色の意図】
+テクノロジーとサイバーカルチャーを背景にしたデジタルネイティブ向けの配色。AIやゲーム文化とも親和性が高い。`},
+
+  { tone:'ナチュラル', name:'オフホワイト × ブラウン × テラコッタ',
+    colors:['#f2ede4','#3d3228','#c07040'], bg:'#f2ede4', text:'#3d3228', acc:'#c07040',
+    eyebrow:'organic goods', headline:'森と暮らす', sub:'2025 Spring',
+    desc:'自然素材・サステナブル・温かみ。',
+    prompt:`以下の配色設定でアパレルポスターのデザインを提案してください。
+
+【ブランドトーン】ナチュラル
+【配色パレット】オフホワイト × ブラウン × テラコッタ
+　- ベースカラー（70%）: #f2ede4（リネンホワイト）
+　- サブカラー（25%）: #3d3228（ウォームブラウン）
+　- アクセントカラー（5%）: #c07040（テラコッタ）
+
+【配色の意図】
+自然素材・サステナブルブランドに向く温かみのある配色。手書き風テクスチャや余白を活かしたレイアウトと相性が良い。`},
+
+  { tone:'ナチュラル', name:'セージグリーン × ダークグリーン × サンド',
+    colors:['#dde8d8','#2a3825','#c8a870'], bg:'#dde8d8', text:'#2a3825', acc:'#c8a870',
+    eyebrow:'slow living', headline:'緑の時間', sub:'2025 Summer',
+    desc:'植物・スロウライフ・ゆったり感。',
+    prompt:`以下の配色設定でアパレルポスターのデザインを提案してください。
+
+【ブランドトーン】ナチュラル（ボタニカル系）
+【配色パレット】セージグリーン × ダークグリーン × サンド
+　- ベースカラー（70%）: #dde8d8（セージグリーン）
+　- サブカラー（25%）: #2a3825（ディープフォレスト）
+　- アクセントカラー（5%）: #c8a870（サンドイエロー）
+
+【配色の意図】
+植物・ボタニカルブランドに向く配色。スローライフ・アウトドアライフスタイルを感じさせる。`},
+
+  { tone:'ナチュラル', name:'ストーングレー × チャコール × マスタード',
+    colors:['#e4e0d8','#3a3830','#c89830'], bg:'#e4e0d8', text:'#3a3830', acc:'#c89830',
+    eyebrow:'CRAFT SERIES', headline:'手仕事', sub:'2025 A/W',
+    desc:'手工芸・職人感。落ち着いた大人向け。',
+    prompt:`以下の配色設定でアパレルポスターのデザインを提案してください。
+
+【ブランドトーン】ナチュラル（クラフト・職人系）
+【配色パレット】ストーングレー × チャコール × マスタード
+　- ベースカラー（70%）: #e4e0d8（ストーングレー）
+　- サブカラー（25%）: #3a3830（ウォームチャコール）
+　- アクセントカラー（5%）: #c89830（ダークマスタード）
+
+【配色の意図】
+手工芸・クラフトマンシップを感じさせる落ち着いた配色。陶器や染め物などのアナログな質感と相性が良い。`},
+
+  { tone:'ナチュラル', name:'ローズベージュ × ダスティモーブ × テープ',
+    colors:['#f0e8e0','#8a6070','#c8a890'], bg:'#f0e8e0', text:'#8a6070', acc:'#c8a890',
+    eyebrow:'FEMININE NATURE', headline:'静かな花', sub:'Spring 2025',
+    desc:'女性的なナチュラル。フェミニン×オーガニック。',
+    prompt:`以下の配色設定でアパレルポスターのデザインを提案してください。
+
+【ブランドトーン】ナチュラル（フェミニン系）
+【配色パレット】ローズベージュ × ダスティモーブ × テープ
+　- ベースカラー（70%）: #f0e8e0（ローズベージュ）
+　- サブカラー（25%）: #8a6070（ダスティモーブ）
+　- アクセントカラー（5%）: #c8a890（ウォームテープ）
+
+【配色の意図】
+フェミニンでオーガニックな雰囲気。ドライフラワーやリネンのテクスチャと相性が良い。女性向けスローファッションブランドに向く。`},
+
+  { tone:'カジュアル', name:'ホワイト × ネイビー × コーラルピンク',
+    colors:['#ffffff','#1a2a4a','#f07080'], bg:'#ffffff', text:'#1a2a4a', acc:'#f07080',
+    eyebrow:'NEW IN', headline:'MY STYLE', sub:'Spring 2025',
+    desc:'爽やか・若々しい・親しみやすい。',
+    prompt:`以下の配色設定でアパレルポスターのデザインを提案してください。
+
+【ブランドトーン】カジュアル
+【配色パレット】ホワイト × ネイビー × コーラルピンク
+　- ベースカラー（70%）: #ffffff（ピュアホワイト）
+　- サブカラー（25%）: #1a2a4a（ネイビー）
+　- アクセントカラー（5%）: #f07080（コーラルピンク）
+
+【配色の意図】
+爽やかで親しみやすいカジュアルスタイル。20〜30代の都市部ライフスタイルを意識。`},
+
+  { tone:'カジュアル', name:'スカイブルー × ネイビー × サンイエロー',
+    colors:['#e8f4f8','#1a3a5a','#f0a030'], bg:'#e8f4f8', text:'#1a3a5a', acc:'#f0a030',
+    eyebrow:'SUMMER DROP', headline:'Sun Days', sub:'2025 SS',
+    desc:'夏・リゾート・アクティブ感。',
+    prompt:`以下の配色設定でアパレルポスターのデザインを提案してください。
+
+【ブランドトーン】カジュアル（サマー系）
+【配色パレット】スカイブルー × ネイビー × サンイエロー
+　- ベースカラー（70%）: #e8f4f8（ライトスカイ）
+　- サブカラー（25%）: #1a3a5a（ディープネイビー）
+　- アクセントカラー（5%）: #f0a030（サンイエロー）
+
+【配色の意図】
+夏・リゾート・マリンスタイルを連想させる爽快感のある配色。アクティブで明るいブランドイメージに。`},
+
+  { tone:'カジュアル', name:'ライトグレー × チャコール × ライムグリーン',
+    colors:['#f0f0ec','#3a3a38','#88c820'], bg:'#f0f0ec', text:'#3a3a38', acc:'#88c820',
+    eyebrow:'ACTIVE WEAR', headline:'MOVE', sub:'2025 SS',
+    desc:'スポーツ・アクティブ・若向き。',
+    prompt:`以下の配色設定でアパレルポスターのデザインを提案してください。
+
+【ブランドトーン】カジュアル（アクティブ・スポーツ系）
+【配色パレット】ライトグレー × チャコール × ライムグリーン
+　- ベースカラー（70%）: #f0f0ec（ライトグレー）
+　- サブカラー（25%）: #3a3a38（チャコール）
+　- アクセントカラー（5%）: #88c820（ライムグリーン）
+
+【配色の意図】
+スポーツとカジュアルをミックスしたアクティブスタイル。スニーカーやアウトドアアイテムとの組み合わせに向く。`},
+
+  { tone:'カジュアル', name:'ピーチ × テラコッタ × ホワイト',
+    colors:['#fdeee4','#c06848','#ffffff'], bg:'#fdeee4', text:'#c06848', acc:'#3a2010',
+    eyebrow:'WARM DAYS', headline:'Everyday', sub:'2025 Spring',
+    desc:'暖かみ・女性向け・日常使い。',
+    prompt:`以下の配色設定でアパレルポスターのデザインを提案してください。
+
+【ブランドトーン】カジュアル（フェミニン・日常系）
+【配色パレット】ピーチ × テラコッタ × ホワイト
+　- ベースカラー（70%）: #fdeee4（ライトピーチ）
+　- サブカラー（25%）: #c06848（テラコッタオレンジ）
+　- アクセントカラー（5%）: #ffffff（ホワイト）
+
+【配色の意図】
+日常使いのカジュアルウェアに向く、温かみとフェミニンさを兼ね備えた配色。春の新作コレクションやワンピース・ブラウスのポスターに適している。`},
+];
+
+const toneOrder = ['ラグジュアリー','ストリート','ナチュラル','カジュアル'];
+
+function buildPaletteSections() {
+  const container = document.getElementById('palette-sections');
+  toneOrder.forEach(tone => {
+    const items = palettes.filter(p => p.tone === tone);
+    const sec = document.createElement('div');
+    sec.className = 'tone-section-block';
+    sec.dataset.tone = tone;
+    sec.innerHTML = `
+      <div class="tone-section-header">
+        <div class="tone-section-title">${tone}</div>
+        <div class="tone-section-line"></div>
+        <div class="tone-section-count">${items.length} palettes</div>
+      </div>
+      <div class="palette-grid-inner" id="grid-${tone}"></div>
+    `;
+    container.appendChild(sec);
+    const grid = sec.querySelector(`#grid-${tone}`);
+    items.forEach(p => {
+      const gi = palettes.indexOf(p);
+      const card = document.createElement('div');
+      card.className = 'palette-card';
+      card.dataset.tone = tone;
+      card.dataset.idx = gi;
+      card.onclick = () => selectPalette(gi);
+      card.innerHTML = `
+        <div class="palette-tone-tag">${tone}</div>
+        <div class="palette-name">${p.name}</div>
+        <div class="swatch-row-wrap">
+          <div class="swatch-row">
+            ${p.colors.map(c => `<div class="swatch" style="background:${c}"><span class="swatch-hex">${c}</span></div>`).join('')}
+          </div>
+        </div>
+        <div class="palette-desc">${p.desc}</div>
+      `;
+      grid.appendChild(card);
+    });
+  });
+}
+
+function filterTone(tone, btn) {
+  document.querySelectorAll('.tone-filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.tone-section-block').forEach(s => {
+    s.style.display = (tone === 'all' || s.dataset.tone === tone) ? '' : 'none';
+  });
+}
+
+function selectPalette(i) {
+  const p = palettes[i];
+  document.querySelectorAll('.palette-card').forEach(c => {
+    c.classList.toggle('selected', parseInt(c.dataset.idx) === i);
+  });
+  const poster = document.getElementById('preview-poster');
+  poster.style.background = p.bg;
+  document.getElementById('prev-eyebrow').style.color = p.acc;
+  document.getElementById('prev-headline').style.color = p.text;
+  document.getElementById('prev-sub').style.color = p.text;
+  document.getElementById('prev-eyebrow').textContent = p.eyebrow;
+  document.getElementById('prev-headline').textContent = p.headline;
+  document.getElementById('prev-sub').textContent = p.sub;
+  document.getElementById('prompt-box').textContent = p.prompt;
+  document.getElementById('copy-btn').textContent = 'コピー';
+  document.getElementById('copy-btn').classList.remove('copied');
+}
+
+const ratioData = {
+  luxury:  { b:'#1a1a1a', bt:'#f0ede6', bl:'ベース 70%', s:'#f5f0e8', st:'#555',    sl:'サブ 25%', a:'#c9a96e', at:'#fff' },
+  street:  { b:'#0a0a0a', bt:'#f5f500', bl:'ベース 70%', s:'#f5f500', st:'#0a0a0a', sl:'サブ 25%', a:'#e83030', at:'#fff' },
+  natural: { b:'#f2ede4', bt:'#3d3228', bl:'ベース 70%', s:'#dde8d8', st:'#2a3825', sl:'サブ 25%', a:'#c07040', at:'#fff' },
+  casual:  { b:'#ffffff', bt:'#1a2a4a', bl:'ベース 70%', s:'#e8f4f8', st:'#1a3a5a', sl:'サブ 25%', a:'#f07080', at:'#fff' },
+};
+
+function setRatio(tone, btn) {
+  document.querySelectorAll('.tone-pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const r = ratioData[tone];
+  document.getElementById('ratio-bar').innerHTML = `
+    <div class="ratio-seg" style="width:70%;background:${r.b};color:${r.bt};border-right:1px solid rgba(255,255,255,.1)">${r.bl}</div>
+    <div class="ratio-seg" style="width:25%;background:${r.s};color:${r.st};border-right:1px solid rgba(0,0,0,.06)">${r.sl}</div>
+    <div class="ratio-seg" style="width:5%;background:${r.a};color:${r.at}">5%</div>`;
+}
+
+function showTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function copyPrompt() {
+  const text = document.getElementById('prompt-box').textContent;
+  if (!text || text.includes('パレットを選択')) return;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copy-btn');
+    btn.textContent = 'コピー済み';
+    btn.classList.add('copied');
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2000);
+    setTimeout(() => { btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 3000);
+  });
+}
+
+buildPaletteSections();
+selectPalette(0);
+</script>
+</body>
+</html>
